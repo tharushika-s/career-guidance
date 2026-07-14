@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ field.name if field else "Pathways" }} — Pathway{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <a href="{{ url_for('al') }}" class="back-link">← Compare another field</a>
+    <span class="eyebrow">{{ stream.name if stream else "" }}</span>
+    <h1 class="section-title">{{ field.name if field else "—" }}</h1>
+    <p class="section-sub">{{ field.description if field else "" }}</p>
+  </div>
+
+  <div class="grid grid-3" style="margin-bottom: 40px;">
+    <div class="card">
+      <div class="meta">Market demand</div>
+      <h3 style="margin-top:6px;"><span class="tag {{ field.demand_level|lower }}">{{ field.demand_level }}</span></h3>
+    </div>
+    <div class="card">
+      <div class="meta">Avg. entry salary</div>
+      <h3 style="margin-top:6px;">LKR {{ "{:,}".format(field.avg_entry_salary) }}/mo</h3>
+    </div>
+    <div class="card">
+      <div class="meta">Outlook</div>
+      <p style="margin-top:6px; color: var(--text);">{{ field.growth_note }}</p>
+    </div>
+  </div>
+
+  <h3>Every realistic route in</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Pathway</th>
+        <th>Duration</th>
+        <th>Cost</th>
+        <th>Admission difficulty</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in pathways %}
+      <tr>
+        <td>
+          {{ p.pathway_type }}
+          <span class="notes">{{ p.notes }}</span>
+        </td>
+        <td>{{ p.duration_years }} yrs</td>
+        <td>{{ p.cost_estimate }}</td>
+        <td><span class="tag {{ p.admission_difficulty|lower }}">{{ p.admission_difficulty }}</span></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">No pathway data yet for this field.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <a href="{{ url_for('jobseeker') }}" class="btn secondary">See what skills employers actually ask for →</a>
+</div>
+{% endblock %}

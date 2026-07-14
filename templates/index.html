@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Pathway — Find your next step{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="hero">
+    <span class="eyebrow">Career &amp; skills guidance for Sri Lanka</span>
+    <h1>Every career is a route.<br>We help you find yours.</h1>
+    <p class="lede">
+      Whichever stage you're at — choosing a stream after O/Levels, picking a
+      degree after A/Levels, or looking for your next job — Pathway matches
+      you against real labour-market demand, not guesswork.
+    </p>
+
+    <div class="route">
+      <a href="{{ url_for('ol') }}" class="route-stop">
+        <span class="stop-label">Stop 01</span>
+        <h3>Just finished O/Levels</h3>
+        <p>Not sure which A/L stream fits you — or whether to skip A/Levels for a foundation programme? Start here.</p>
+      </a>
+      <a href="{{ url_for('al') }}" class="route-stop">
+        <span class="stop-label">Stop 02</span>
+        <h3>Just finished A/Levels</h3>
+        <p>Compare state university, private degree, foundation and TVEC routes into your chosen field — side by side.</p>
+      </a>
+      <a href="{{ url_for('jobseeker') }}" class="route-stop">
+        <span class="stop-label">Stop 03</span>
+        <h3>Already working, looking for what's next</h3>
+        <p>See exactly which skills separate you from the role you want, and where to learn them.</p>
+      </a>
+    </div>
+  </section>
+</div>
+{% endblock %}

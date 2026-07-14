@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Job Market — Pathway{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <a href="{{ url_for('index') }}" class="back-link">← Back</a>
+    <h1 class="section-title">What's standing between you and that role?</h1>
+    <p class="section-sub">Select the skills you already have, and the role you're aiming for — we'll show your match score and exactly what's missing.</p>
+  </div>
+
+  <form action="{{ url_for('jobseeker_results') }}" method="post">
+    <fieldset>
+      <legend>1. Skills you already have</legend>
+      <div class="checkbox-grid">
+        {% for skill in skills %}
+        <label class="option">
+          <input type="checkbox" name="skills" value="{{ skill.id }}">
+          <span>{{ skill.name }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Role you're aiming for</legend>
+      <select name="job_id" required>
+        <option value="" disabled selected>Select a role</option>
+        {% for job in jobs %}
+        <option value="{{ job.id }}">{{ job.title }} — {{ job.sector }} ({{ job.region }})</option>
+        {% endfor %}
+      </select>
+    </fieldset>
+
+    <button type="submit" class="btn">Show my skills gap →</button>
+  </form>
+</div>
+{% endblock %}

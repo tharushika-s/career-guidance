@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Pathway — Career Guidance{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a href="{{ url_for('index') }}" class="nav-brand"><span class="dot"></span>Pathway</a>
+      <div class="nav-links">
+        <a href="{{ url_for('ol') }}">After O/L</a>
+        <a href="{{ url_for('al') }}">After A/L</a>
+        <a href="{{ url_for('jobseeker') }}">Job Market</a>
+        <a href="{{ url_for('chatbot') }}">Ask Pathway</a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <div class="container">
+    <footer>
+      <p>Pathway — a prototype built for Data Odyssey 2026. Sample data for demonstration purposes only.</p>
+    </footer>
+  </div>
+</body>
+</html>

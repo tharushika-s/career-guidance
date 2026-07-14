@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Your skills gap — Pathway{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <a href="{{ url_for('jobseeker') }}" class="back-link">← Try another role</a>
+    <span class="eyebrow">{{ job.sector if job else "" }} · {{ job.region if job else "" }}</span>
+    <h1 class="section-title">{{ job.title if job else "—" }}</h1>
+    <p class="section-sub">Avg. salary ≈ LKR {{ "{:,}".format(job.avg_salary) if job else "—" }}/mo · <span class="tag {{ job.demand_level|lower if job else '' }}">{{ job.demand_level if job else "" }} demand</span></p>
+  </div>
+
+  <div class="match-score">
+    <span class="pct">{{ match_pct }}%</span>
+    <span class="label">of the skills this role asks for, you already have</span>
+  </div>
+  <div class="progress-bar"><div class="progress-bar-fill" style="width: {{ match_pct }}%;"></div></div>
+
+  <div class="grid grid-2" style="margin-bottom: 40px;">
+    <div>
+      <h3>You've got these covered</h3>
+      <div>
+        {% for s in matched %}
+        <span class="tag skill">{{ s.name }}</span>
+        {% else %}
+        <p>None yet — but every gap below has a course attached.</p>
+        {% endfor %}
+      </div>
+    </div>
+    <div>
+      <h3>Still missing</h3>
+      <div>
+        {% for s in missing %}
+        <span class="tag skill missing">{{ s.name }}</span>
+        {% else %}
+        <p>You've got everything this role is asking for. 🎉</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  {% if recommendations %}
+  <h3>Close the gap</h3>
+  <div class="grid grid-2">
+    {% for r in recommendations %}
+    <div class="card">
+      <span class="tag skill missing">{{ r.skill }}</span>
+      {% if r.course %}
+      <h3 style="margin-top:10px;">{{ r.course.name }}</h3>
+      <p>{{ r.course.provider }}</p>
+      <div class="meta">{{ r.course.duration }} · {{ r.course.cost }} · {{ r.course.course_type }}</div>
+      {% else %}
+      <p style="margin-top:10px;">No course mapped for this skill yet.</p>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Your recommended stream — Pathway{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <a href="{{ url_for('ol') }}" class="back-link">← Retake</a>
+    <span class="eyebrow">Recommended stream</span>
+    <h1 class="section-title">{{ stream.name if stream else "—" }}</h1>
+    <p class="section-sub">{{ stream.description if stream else "" }}</p>
+  </div>
+
+  <h3>Career fields this stream opens up</h3>
+  <p style="margin-bottom: 20px;">Each of these has real pathways from state university to TVEC diplomas to foundation programmes — explore any of them in more depth in the After A/L section.</p>
+
+  <div class="grid grid-3" style="margin-bottom:44px;">
+    {% for field in fields %}
+    <div class="card">
+      <span class="tag {{ field.demand_level | lower }}">{{ field.demand_level }} demand</span>
+      <h3>{{ field.name }}</h3>
+      <p>{{ field.description }}</p>
+      <div class="meta">Avg entry salary ≈ LKR {{ "{:,}".format(field.avg_entry_salary) }}/mo</div>
+    </div>
+    {% else %}
+    <p>No fields found for this stream yet.</p>
+    {% endfor %}
+  </div>
+
+  <div class="card" style="border-color: var(--gold); margin-bottom: 40px;">
+    <span class="eyebrow" style="margin-bottom:10px;">A decision worth knowing about early</span>
+    <h3>A/Levels isn't your only route forward</h3>
+    <p>
+      If you'd rather not sit A/Levels — or want a faster, more flexible route into a private or
+      international degree — a one-year <strong>Foundation Programme</strong> can take you straight
+      into a private university degree, skipping the A/L → cutoff-score bottleneck entirely. It costs
+      more than the free state university route, but removes the admission-score risk. Compare both
+      routes properly once you've picked a field, in the <a href="{{ url_for('al') }}" style="color: var(--teal);">After A/L</a> section.
+    </p>
+  </div>
+
+  <a href="{{ url_for('al') }}" class="btn">Compare pathways for a specific field →</a>
+</div>
+{% endblock %}

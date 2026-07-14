@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}After O/Levels — Pathway{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <a href="{{ url_for('index') }}" class="back-link">← Back</a>
+    <h1 class="section-title">What pulls you in?</h1>
+    <p class="section-sub">Answer honestly — this shapes which A/L stream (or foundation route) we suggest, and the career fields it opens up.</p>
+  </div>
+
+  <form action="{{ url_for('ol_results') }}" method="post">
+    <fieldset>
+      <legend>Which of these sounds most like you?</legend>
+      <div class="option-list">
+        <label class="option">
+          <input type="radio" name="interest" value="problem_solving" checked>
+          <span>I like solving logical problems — maths, puzzles, figuring out how things work.</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="interest" value="helping_people">
+          <span>I want to help and care for people directly — health, wellbeing, human biology.</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="interest" value="business_money">
+          <span>I'm interested in business, money, and how organisations run.</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="interest" value="creative_writing">
+          <span>I enjoy writing, arguing a point, or understanding people and society.</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="interest" value="hands_on_building">
+          <span>I like building and fixing things with my hands — practical, applied work.</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <button type="submit" class="btn">See my recommended stream →</button>
+  </form>
+</div>
+{% endblock %}

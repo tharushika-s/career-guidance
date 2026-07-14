@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}After A/Levels — Pathway{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <a href="{{ url_for('index') }}" class="back-link">← Back</a>
+    <h1 class="section-title">Compare your routes forward</h1>
+    <p class="section-sub">Pick your stream and a career field — we'll lay out every realistic pathway into it, with cost, duration and admission difficulty side by side.</p>
+  </div>
+
+  <form action="{{ url_for('al_results') }}" method="post">
+    <fieldset>
+      <legend>1. Your A/L stream</legend>
+      <select name="stream_id" id="stream_id" required>
+        <option value="" disabled selected>Select a stream</option>
+        {% for s in streams %}
+        <option value="{{ s.id }}">{{ s.name }}</option>
+        {% endfor %}
+      </select>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Career field you're considering</legend>
+      <select name="field_id" id="field_id" required>
+        <option value="" disabled selected>Select a stream first</option>
+      </select>
+    </fieldset>
+
+    <button type="submit" class="btn">Compare pathways →</button>
+  </form>
+</div>
+
+<script>
+  const streamSelect = document.getElementById('stream_id');
+  const fieldSelect = document.getElementById('field_id');
+
+  streamSelect.addEventListener('change', async () => {
+    const streamId = streamSelect.value;
+    fieldSelect.innerHTML = '<option value="" disabled selected>Loading…</option>';
+    const res = await fetch(`/al/fields/${streamId}`);
+    const data = await res.json();
+    fieldSelect.innerHTML = '<option value="" disabled selected>Select a field</option>';
+    data.fields.forEach(f => {
+      const opt = document.createElement('option');
+      opt.value = f.id;
+      opt.textContent = f.name;
+      fieldSelect.appendChild(opt);
+    });
+  });
+</script>
+{% endblock %}

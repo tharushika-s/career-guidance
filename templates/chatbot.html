@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Ask Pathway — Pathway{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <a href="{{ url_for('index') }}" class="back-link">← Back</a>
+    <h1 class="section-title">Ask Pathway</h1>
+    <p class="section-sub">General questions about the Sri Lankan job market, career paths, and skills in demand. For a personalised skills-gap report, use the <a href="{{ url_for('jobseeker') }}" style="color: var(--teal);">Job Market</a> section instead.</p>
+  </div>
+
+  <div class="chat-window" id="chat-window">
+    <div class="chat-msg assistant">
+      <div class="bubble">Hi! Ask me anything about careers, in-demand skills, or the job market in Sri Lanka — for example, "Is IT still a good field to get into?" or "What's the difference between TVEC and a private degree?"</div>
+    </div>
+  </div>
+
+  <div id="chat-error" class="chat-error" style="display:none;"></div>
+
+  <form id="chat-form" class="chat-form">
+    <input type="text" id="chat-input" placeholder="Type your question…" autocomplete="off" required>
+    <button type="submit" class="btn" id="chat-send">Send</button>
+  </form>
+</div>
+
+<script>
+  const chatWindow = document.getElementById('chat-window');
+  const chatForm = document.getElementById('chat-form');
+  const chatInput = document.getElementById('chat-input');
+  const chatError = document.getElementById('chat-error');
+  const sendBtn = document.getElementById('chat-send');
+
+  let history = [];
+
+  function addBubble(role, text) {
+    const wrap = document.createElement('div');
+    wrap.className = `chat-msg ${role}`;
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.textContent = text;
+    wrap.appendChild(bubble);
+    chatWindow.appendChild(wrap);
+    chatWindow.scrollTop = chatWindow.scrollHeight;
+    return bubble;
+  }
+
+  chatForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = chatInput.value.trim();
+    if (!text) return;
+
+    chatError.style.display = 'none';
+    addBubble('user', text);
+    history.push({ role: 'user', content: text });
+    chatInput.value = '';
+    sendBtn.disabled = true;
+
+    const thinkingBubble = addBubble('assistant', 'Thinking…');
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: history }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        thinkingBubble.parentElement.remove();
+        chatError.textContent = data.error || 'Something went wrong.';
+        chatError.style.display = 'block';
+      } else {
+        thinkingBubble.textContent = data.reply;
+        history.push({ role: 'assistant', content: data.reply });
+      }
+    } catch (err) {
+      thinkingBubble.parentElement.remove();
+      chatError.textContent = 'Could not reach the server. Is app.py still running?';
+      chatError.style.display = 'block';
+    } finally {
+      sendBtn.disabled = false;
+      chatInput.focus();
+    }
+  });
+</script>
+{% endblock %}
